@@ -44,7 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 ::selection{background:color-mix(in srgb,var(--stain) 28%,transparent)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);box-shadow:var(--sh1)}
 .top::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--stain),var(--stain-2) 45%,var(--amber) 75%,var(--eosin))}
-.top-in{max-width:1520px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.top-in{max-width:1520px;margin:0 auto;padding:8px 20px 4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand .logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:22px;background:linear-gradient(135deg,var(--stain),var(--stain-2));box-shadow:0 4px 12px color-mix(in srgb,var(--stain) 35%,transparent)}
 .brand h1{font-family:var(--f-display);font-size:1.45rem;font-weight:700;margin:0;letter-spacing:.03em;line-height:1.2}
@@ -58,17 +58,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .uictl button:nth-child(1){font-size:.8rem}.uictl button:nth-child(2){font-size:.95rem}.uictl button:nth-child(3){font-size:1.1rem}
 .uictl button[aria-pressed="true"]{background:var(--stain);color:var(--stain-ink)}
 .uictl sup{font-size:.6em}
-.wrap{max-width:1520px;margin:0 auto;padding:24px 20px 90px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1024px){.wrap{grid-template-columns:218px minmax(0,1fr) minmax(0,.95fr);align-items:start}}
-@media (min-width:1024px){#nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);max-height:calc(100vh - 106px);overflow:auto;scrollbar-width:thin}}
-#nav{display:flex;flex-direction:column;gap:18px;min-width:0}
-.navgroup{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:10px 8px;box-shadow:var(--sh1)}
-.navgroup .eyebrow{padding:2px 10px 6px}
-.navbtn{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-items:center;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--ink);transition:background .15s}
-.navbtn .nm{font-weight:700;font-size:.95rem;grid-column:2}
-.navbtn .code{font-family:var(--f-mono);font-size:.66rem;color:var(--ink3);grid-column:2;line-height:1.35;word-break:break-all}
-.navbtn::before{grid-row:1/span 2;grid-column:1;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--sunk);font-size:15px;content:"•"}
-.navbtn[data-mod="settings"]::before{content:"⚙️"}
+.wrap{max-width:1520px;margin:0 auto;padding:22px 20px 90px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1024px){.wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;padding-bottom:20px}.wrap>.col{grid-row:1}.wrap>#out{grid-column:2;grid-row:1 / span 2}.wrap>footer{grid-column:1;grid-row:2}}
+/* v5 頂部分頁導覽：第一層＝兩大工作流＋共同設定；第二層＝該工作流的功能標籤 */
+#nav{max-width:1520px;margin:0 auto;padding:0 20px;min-width:0}
+.gtabs{display:flex;gap:4px;align-items:flex-end;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.gtab{flex:none;border:0;background:none;padding:7px 16px 8px;font-weight:800;font-size:.98rem;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:10px 10px 0 0;white-space:nowrap;transition:color .15s,background .15s}
+.gtab:hover{color:var(--ink);background:var(--sunk)}
+.gtab[aria-selected="true"]{color:var(--stain);border-bottom-color:var(--stain)}
+.gtab.set{margin-left:auto;font-weight:700;font-size:.9rem}
+.subtabs{display:flex;gap:6px;padding:8px 0 10px;overflow-x:auto;scrollbar-width:thin}
+.navbtn{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);background:var(--surface);padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;color:var(--ink);white-space:nowrap;transition:background .15s,border-color .15s}
+.navbtn .nm{font-weight:700;font-size:.92rem}
+.navbtn::before{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sunk);font-size:13px;content:"•"}
 .navbtn[data-mod="exam"]::before{content:"📝"}
 .navbtn[data-mod="revise"]::before{content:"✏️"}
 .navbtn[data-mod="solve"]::before{content:"💡"}
@@ -79,19 +81,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .navbtn[data-mod="inquiry"]::before{content:"🔬"}
 .navbtn[data-mod="slides"]::before{content:"🎞️"}
 .navbtn[data-mod="info"]::before{content:"📊"}
-.navbtn:hover{background:var(--sunk)}
-.navbtn[aria-current="page"]{background:var(--stain-soft);border-color:color-mix(in srgb,var(--stain) 45%,transparent)}
-.navbtn[aria-current="page"]::after{content:"";position:absolute;left:-9px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--stain)}
-.navbtn[aria-current="page"]::before{background:var(--stain);box-shadow:0 2px 8px color-mix(in srgb,var(--stain) 40%,transparent)}
-.navbtn[aria-current="page"] .nm{color:var(--stain)}
+.navbtn:hover{border-color:var(--stain);background:var(--stain-soft)}
+.navbtn[aria-current="page"]{background:var(--stain);border-color:var(--stain);color:var(--stain-ink);box-shadow:0 2px 8px color-mix(in srgb,var(--stain) 30%,transparent)}
+.navbtn[aria-current="page"]::before{background:color-mix(in srgb,var(--stain-ink) 22%,transparent)}
+.subtabs .hint{align-self:center;font-size:.85rem;color:var(--ink2);padding:6px 4px}
+/* 標題列「顯示與說明」選單 */
+.menu{position:relative}
+.menu>summary{list-style:none;cursor:pointer}
+.menu>summary::-webkit-details-marker{display:none}
+.menu-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;display:flex;flex-direction:column;gap:10px;min-width:220px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2)}
+.menu-pop .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85rem;font-weight:600;color:var(--ink2)}
+.menu-pop .btn{justify-content:flex-start}
 @media (max-width:1023px){
-  #nav{flex-direction:row;overflow-x:auto;gap:10px;padding-bottom:6px;scrollbar-width:thin}
-  .navgroup{flex-direction:row;align-items:center;flex:none;padding:6px}
-  .navgroup .eyebrow{display:none}
   .top{position:static}
   .brand h1{font-size:1.2rem}.brand .logo{width:34px;height:34px;font-size:18px}
-  .navbtn{flex:none;grid-template-columns:24px auto}.navbtn .code{display:none}.navbtn::before{width:24px;height:24px;grid-row:1}
-  .navbtn[aria-current="page"]::after{display:none}
+  .brand .ver{display:none}
+  .gtab{padding:8px 12px 9px;font-size:.92rem}
 }
 .col{min-width:0;display:flex;flex-direction:column;gap:18px}
 #modhead{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh1);position:relative;overflow:hidden}
@@ -171,7 +176,14 @@ select:disabled,input:disabled{opacity:.45}
 .qtmore{align-self:flex-start;margin-top:6px;font-size:.85rem}
 .total{font-size:.85rem;color:var(--ink2)}.total b{color:var(--stain);font-variant-numeric:tabular-nums;font-size:1.15em}
 #out{min-width:0;display:flex;flex-direction:column;gap:16px}
-@media (min-width:1024px){#out{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);max-height:calc(100vh - 106px);overflow:auto;padding-right:2px;scrollbar-width:thin}}
+#out>*{flex-shrink:0}
+/* v5 桌機：右欄只放提示詞卡，卡片高度＝視窗可用高度，提示詞區自動撐滿，只有一層捲動 */
+@media (min-width:1024px){
+  #out{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,68px) + 18px)}
+  #out .slide{display:flex;flex-direction:column;max-height:calc(100vh - var(--top-h,68px) - 38px)}
+  #out .slide>*{flex:none}
+  #out .slide #prompt{flex:1 1 auto;min-height:160px;max-height:none}
+}
 .slide{background:linear-gradient(180deg,var(--slide-2),var(--slide));color:var(--slide-ink);border-radius:var(--r);overflow:hidden;border:1px solid var(--slide-line);box-shadow:var(--sh2)}
 .slide-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid var(--slide-line)}
 .slide-head h3{margin:0;font-family:var(--f-display);font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:10px}
@@ -204,7 +216,16 @@ select:disabled,input:disabled{opacity:.45}
 .note{font-size:.78rem;color:var(--slide-dim);margin:0;padding:0 18px 14px}
 .note code{font-family:var(--f-mono);color:var(--slide-acc)}
 #nlmWarn{color:var(--eosin)}
-.skillcard{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh1);border-top:4px solid var(--violet)}
+.skillbox{background:var(--surface);border:1px solid var(--line2);border-left:4px solid var(--violet);border-radius:var(--r);box-shadow:var(--sh1);overflow:hidden}
+.skillbox>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer}
+.skillbox>summary::-webkit-details-marker{display:none}
+.skillbox>summary:hover{background:var(--sunk)}
+.sb-ic{font-size:1.3rem}
+.sb-t{flex:1;min-width:0;font-weight:800;display:flex;flex-direction:column}
+.sb-t small{font-weight:500;font-size:.8rem;color:var(--ink2)}
+.skillbox[open]>summary{border-bottom:1px solid var(--line2)}
+.skillbox[open] .caret{transform:rotate(180deg)}
+.skillcard{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .skillcard h3{margin:0;font-size:1.12rem;font-family:var(--f-display)}
 .skillcard .code{font-family:var(--f-mono);font-size:.76rem;color:var(--violet);background:var(--violet-soft);padding:2px 8px;border-radius:6px;word-break:break-all}
 .skillcard p{margin:0;font-size:.85rem;color:var(--ink2)}
@@ -215,8 +236,6 @@ select:disabled,input:disabled{opacity:.45}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .mbar .btn{flex:1;justify-content:center}
 @media (min-width:1024px){.mbar{display:none}}
-.navbtn.setbtn{border-color:var(--line2);background:var(--paper)}
-.navbtn.setbtn[aria-current="page"]{background:var(--stain-soft);border-color:var(--stain)}
 .gsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:14px;font-size:.85rem;padding:9px 14px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--paper)}
 .gsum .gk{font-weight:800;color:var(--stain)}.gsum .gv{color:var(--ink2);min-width:0}
 .flow{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;padding:0;margin:14px 0 0;counter-reset:f;font-size:.85rem;color:var(--ink2)}
@@ -249,7 +268,7 @@ select:disabled,input:disabled{opacity:.45}
 .bigcopy:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .bigcopy .ci{font-size:1.3rem;line-height:1}
 .bigcopy.done,.btn.done{background:var(--ok);border-color:var(--ok);color:#fff;font-size:.9rem}
-@media (max-width:1023px){footer{padding-bottom:90px}}
+
 .dualbanner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 18px;border-radius:var(--r);background:linear-gradient(120deg,var(--amber-soft),var(--stain-soft));border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}
 .db-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 260px}
 .db-t b{font-size:.98rem}
@@ -296,7 +315,15 @@ dialog#modal::backdrop{background:rgba(8,14,12,.55);backdrop-filter:blur(3px)}
 .tips li strong{display:block;color:var(--stain)}.tips li span{color:var(--ink2)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;font-size:.9rem;font-weight:600;z-index:60;box-shadow:var(--sh2)}
 @media (min-width:1024px){#toast{bottom:28px}}
-footer{max-width:1520px;margin:0 auto;padding:0 20px 40px;font-size:.78rem;color:var(--ink3);text-align:center}
+#toast{display:flex;align-items:center;gap:12px}
+#toast[hidden]{display:none}
+#toast .undo{border:0;background:var(--stain-2);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;cursor:pointer;font-size:.85rem}
+.copybar .reqhint{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin:0;padding:8px 12px;border-radius:10px;font-size:.84rem;font-weight:700;color:#FFB3BC;background:rgba(255,140,152,.12);border:1px solid rgba(255,140,152,.35);text-align:center}
+.copybar .reqhint[hidden]{display:none}
+.reqhint button{border:0;background:none;color:var(--slide-acc);font-weight:800;cursor:pointer;text-decoration:underline;padding:0;font-size:inherit}
+#scope.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--eosin) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+footer{margin:0;padding:4px 0 0;font-size:.78rem;color:var(--ink3);text-align:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -309,38 +336,29 @@ footer{max-width:1520px;margin:0 auto;padding:0 20px 40px;font-size:.78rem;color
     <div class="top-tools">
       <label for="platformQuick">貼到</label>
       <select id="platformQuick" aria-label="目標 AI 平台"></select>
-      <div class="uictl" role="group" aria-label="文字大小"><button type="button" data-uisize="s" title="小字" aria-label="小字">A<sup>−</sup></button><button type="button" data-uisize="m" title="標準" aria-label="標準字">A</button><button type="button" data-uisize="l" title="大字" aria-label="大字">A<sup>+</sup></button></div><button type="button" class="btn ghost" data-uitheme="1">🌙 深色</button><button type="button" class="btn ghost" data-act="tips">💬 提示詞心法</button>
-      <button type="button" class="btn ghost" data-act="install">🧩 Skill 安裝</button>
+      <button type="button" class="btn ghost" data-act="skillopen">🧩 轉成 AI 技能</button>
+      <details class="menu" id="uimenu"><summary class="btn ghost" aria-label="顯示與說明">⚙️ 顯示與說明</summary>
+        <div class="menu-pop">
+          <div class="mrow">文字大小<div class="uictl" role="group" aria-label="文字大小"><button type="button" data-uisize="s" title="小字" aria-label="小字">A<sup>−</sup></button><button type="button" data-uisize="m" title="標準" aria-label="標準字">A</button><button type="button" data-uisize="l" title="大字" aria-label="大字">A<sup>+</sup></button></div></div>
+          <button type="button" class="btn ghost" data-uitheme="1">🌙 深色</button>
+          <button type="button" class="btn ghost" data-act="tips">💬 提示詞心法</button>
+          <button type="button" class="btn ghost" data-act="install">📦 Skill 安裝方式</button>
+        </div>
+      </details>
     </div>
   </div>
+  <nav id="nav" aria-label="功能模組"></nav>
 </header>
 
 <main class="wrap">
-  <nav id="nav" aria-label="功能模組"></nav>
 
   <div class="col">
     <div id="modhead"></div>
     <div id="scope"></div>
     <div id="modform" class="col"></div>
     <div id="resetRow"><button type="button" class="btn ghost" data-act="reset">清除本頁設定</button></div>
-  </div>
-
-  <aside id="out" aria-label="提示詞與技能">
-    <div class="slide">
-      <div class="slide-head"><h3 id="ptitle">提示詞</h3><div id="pmeta"></div></div>
-      <div class="copybar"><button type="button" class="bigcopy" data-act="copy"><span class="ci" aria-hidden="true">⧉</span>一鍵複製提示詞</button><p>複製後，到 AI 的對話框貼上即可；有教材、考卷或作答檔，請一併上傳。</p></div>
-      <pre id="prompt" tabindex="0"></pre>
-      <div class="slide-acts">
-        <button type="button" class="btn primary" data-act="copy">複製提示詞</button>
-        <button type="button" class="btn" data-act="dlprompt">下載 .md</button>
-      </div>
-      <div class="openrow"><p>複製並開啟：</p><div id="openIn"></div></div>
-      <p class="note" id="agentHint" hidden>Agent 用法：在專案資料夾開啟終端機，執行 <code>claude</code>、<code>codex</code> 或 <code>gemini</code>，貼上提示詞；已安裝 Skill 時，只要說出需求即可。</p>
-      <p class="note" id="nlmWarn" hidden>提示詞超過 9,000 字，NotebookLM 對話框可能放不下，建議開啟「精簡版」或把規格拆成兩次輸入。</p>
-    </div>
-
-    <div class="skillcard">
-      <h3>把「<span id="skillName"></span>」變成 AI 技能</h3>
+    <details class="skillbox" id="skillbox"><summary><span class="sb-ic" aria-hidden="true">🧩</span><span class="sb-t"><span>把「<span id="skillName"></span>」變成 AI 技能</span><small>下載 SKILL.md，安裝到 Claude／Codex／Gemini CLI 等 Agent</small></span><span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="skillcard">
       <p>技能名稱 <span class="code" id="skillCode"></span>。下載 SKILL.md 安裝到 Claude、Codex、Gemini CLI 等 Agent 後，AI 就具備本頁全部參數、命題知識與輸出規格，直接說需求即可啟用。</p>
       <label class="mini"><input type="checkbox" id="skillCur"> 以目前設定作為技能預設值</label>
       <div class="skillacts">
@@ -352,9 +370,26 @@ footer{max-width:1520px;margin:0 auto;padding:0 20px 40px;font-size:.78rem;color
       <p>一次取得 10 個功能技能與 1 個總控技能（自動分派任務）。</p>
       <div class="skillacts"><button type="button" class="btn" data-act="allzip">下載全部技能 .zip</button><button type="button" class="btn ghost" data-act="install">安裝方式</button></div>
     </div>
+    </details>
+  </div>
+
+  <aside id="out" aria-label="提示詞">
+    <div class="slide">
+      <div class="slide-head"><h3 id="ptitle">提示詞</h3><div id="pmeta"></div></div>
+      <div class="copybar"><button type="button" class="bigcopy" data-act="copy"><span class="ci" aria-hidden="true">⧉</span>一鍵複製提示詞</button><p class="reqhint" id="reqhint" hidden></p><p>複製後，到 AI 的對話框貼上即可；有教材、考卷或作答檔，請一併上傳。</p></div>
+      <pre id="prompt" tabindex="0"></pre>
+      <div class="slide-acts">
+        <button type="button" class="btn" data-act="dlprompt">下載 .md</button>
+      </div>
+      <div class="openrow"><p>複製並開啟：</p><div id="openIn"></div></div>
+      <p class="note" id="agentHint" hidden>Agent 用法：在專案資料夾開啟終端機，執行 <code>claude</code>、<code>codex</code> 或 <code>gemini</code>，貼上提示詞；已安裝 Skill 時，只要說出需求即可。</p>
+      <p class="note" id="nlmWarn" hidden>提示詞超過 9,000 字，NotebookLM 對話框可能放不下，建議開啟「精簡版」或把規格拆成兩次輸入。</p>
+    </div>
+
   </aside>
+  <footer>設計：林獻升（臺北市立麗山高中生物科）· 命題知識整合歷屆會考、學測、分科測驗試題分析 · 提示詞適用 ChatGPT、Claude、Gemini、NotebookLM、Copilot 與各類 AI Agent</footer>
 </main>
-<footer>設計：林獻升（臺北市立麗山高中生物科）· 命題知識整合歷屆會考、學測、分科測驗試題分析 · 提示詞適用 ChatGPT、Claude、Gemini、NotebookLM、Copilot 與各類 AI Agent</footer>
+
 
 <div class="mbar"><button type="button" class="btn primary" data-act="copy">複製提示詞</button><button type="button" class="btn" data-act="jump">看提示詞 ↓</button></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -1693,10 +1728,20 @@ if (!S.adv) S.adv = {};
 const isSet = (x) => (Array.isArray(x) ? x.length > 0 : x === true || (typeof x === 'string' && x.trim() !== '') || typeof x === 'number');
 const curMod = () => MOD[S.mod] || MOD[S.lastMod] || MOD.exam;
 
+const NAV_LAST = {};
 function renderNav() {
-  const groups = [['評量', '評量工作流'], ['備課', '備課與教材']];
-  $('#nav').innerHTML = `<div class="navgroup"><p class="eyebrow">開始</p><button type="button" class="navbtn setbtn" data-mod="settings" aria-current="${S.mod === 'settings' ? 'page' : 'false'}"><span class="nm">共同設定</span><span class="code">AI 平台・提示詞架構</span></button></div>` +
-    groups.map(([g, t]) => `<div class="navgroup"><p class="eyebrow">${t}</p>${MODULES.filter((m) => m.group === g).map((m) => `<button type="button" class="navbtn" data-mod="${m.id}" aria-current="${S.mod === m.id ? 'page' : 'false'}"><span class="nm">${m.name}</span><span class="code">${m.skill.replace(/-/g, '-<wbr>')}</span></button>`).join('')}</div>`).join('');
+  const groups = [['評量', '📝 評量工作流'], ['備課', '📘 備課與教材']];
+  const isSet = S.mod === 'settings';
+  const cur = MOD[S.mod] || MOD[S.lastMod] || MOD.exam;
+  const activeG = isSet ? null : cur.group;
+  const shownG = activeG || cur.group;
+  if (MOD[S.lastMod]) NAV_LAST[MOD[S.lastMod].group] = S.lastMod;
+  const firstOf = (g) => NAV_LAST[g] || MODULES.find((m) => m.group === g).id;
+  const tabs = groups.map(([g, t]) => `<button type="button" class="gtab" role="tab" data-mod="${firstOf(g)}" aria-selected="${activeG === g}">${t}</button>`).join('') +
+    `<button type="button" class="gtab set" role="tab" data-mod="settings" aria-selected="${isSet}">⚙️ 共同設定</button>`;
+  const subs = isSet ? '<span class="hint">AI 平台與提示詞架構會套用到所有功能。設定完成後，點上方分頁回到工作流。</span>'
+    : MODULES.filter((m) => m.group === shownG).map((m) => `<button type="button" class="navbtn" data-mod="${m.id}" aria-current="${S.mod === m.id ? 'page' : 'false'}" title="技能代號：${m.skill}"><span class="nm">${m.name}</span></button>`).join('');
+  $('#nav').innerHTML = `<div class="gtabs" role="tablist">${tabs}</div><div class="subtabs">${subs}</div>`;
 }
 function advBlock(key, label, groups) {
   const all = groups.flatMap((g) => g.fields); if (!all.length) return '';
@@ -1804,7 +1849,7 @@ document.addEventListener('change', (e) => { if (e.target.id === 'platformQuick'
 document.addEventListener('input', (e) => { if (e.target.matches('textarea, input[type=text], input[type=number]')) onValue(e, true); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button, a'); if (!b) return;
-  if (b.dataset.mod) { if (MOD[b.dataset.mod]) S.lastMod = b.dataset.mod; S.mod = b.dataset.mod; renderAll(); if (matchMedia('(max-width: 1023px)').matches) $('#modhead').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (b.dataset.mod) { if (MOD[b.dataset.mod]) S.lastMod = b.dataset.mod; S.mod = b.dataset.mod; renderAll(); if (matchMedia('(max-width: 1023px)').matches) $('#modhead').scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (b.dataset.adv) { S.adv[b.dataset.adv] = !S.adv[b.dataset.adv]; renderModule(); persist(); return; }
   if (b.dataset.pick) { togglePick(b.dataset.pick); renderScope(); renderPrompt(); persist(); return; }
   if (b.dataset.unpick) { S.scope.picks = S.scope.picks.filter((k) => k !== b.dataset.unpick); renderScope(); renderPrompt(); persist(); return; }
@@ -1991,6 +2036,85 @@ document.addEventListener('click', (e) => {
 document.addEventListener('input', (e) => { const el = e.target; if (el && el.dataset && el.dataset.dcus && DUAL_MODS[S.mod]) { duSt(S.mod).cus[el.dataset.dcus] = el.value; duSave(); renderPrompt(); } });
 matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', uiApply);
 uiApply();
+
+/* ============ v5.1 操作友善度 ============ */
+/* 1) 必填檢查：缺少時在複製鈕下方提示，並可一鍵跳到該欄位 */
+function missingReqs() {
+  const m = MOD[S.mod]; if (!m) return [];
+  const st = styleOf && S.v[S.mod] && styleOf(S.v[S.mod].style);
+  const noteMode = (S.mod === 'slides' || S.mod === 'info') && st && st.note;
+  const out = [];
+  if (m.scope === 'required' && !noteMode && !makeCtx(S.scope, S.g).scopeSet) out.push({ label: '範圍與對象（勾選章節或填寫自訂範圍）', go: 'scope' });
+  return out;
+}
+function syncReqHint() {
+  const el = $('#reqhint'); if (!el) return;
+  const miss = missingReqs();
+  el.hidden = !miss.length;
+  el.innerHTML = miss.length ? `⚠ 尚未指定：${miss.map((x) => esc(x.label)).join('、')}<button type="button" data-goreq="${miss[0].go}">前往填寫</button>` : '';
+}
+const _renderPrompt51 = renderPrompt;
+renderPrompt = function () { _renderPrompt51(); syncReqHint(); };
+const _toast51 = toast;
+toast = function (msg) { if (msg === '已複製' && missingReqs().length) msg = '已複製（提醒：尚未指定範圍，AI 會先詢問或自行假設）'; _toast51(msg); };
+
+/* 2) 清除本頁設定 → 可復原 */
+let undoSnap = null;
+function toastUndo(msg, fn) {
+  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span><button type="button" class="undo">復原</button>`; t.hidden = false;
+  t.querySelector('.undo').onclick = () => { fn(); };
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 7000);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.goreq === 'scope') { const sc = $('#scope'); sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash'); const f = $('#s-book'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 350); return; }
+  if (b.dataset.act !== 'reset') return;
+  const mod = S.mod;
+  undoSnap = { mod, g: JSON.stringify(S.g), v: MOD[mod] ? JSON.stringify(S.v[mod]) : null, du: (typeof DU !== 'undefined' && DU[mod]) ? JSON.stringify(DU[mod]) : null };
+  setTimeout(() => {
+    const snap = undoSnap;
+    toastUndo(mod === 'settings' ? '已清除共同設定' : `已清除「${MOD[mod].name}」的設定`, () => {
+      if (!snap) return;
+      if (snap.mod === 'settings') { const g = JSON.parse(snap.g); Object.keys(S.g).forEach((k) => delete S.g[k]); Object.assign(S.g, g); }
+      else { S.v[snap.mod] = JSON.parse(snap.v); }
+      if (snap.du) { DU[snap.mod] = JSON.parse(snap.du); duSave(); }
+      undoSnap = null; renderAll(); _toast51('已復原');
+    });
+  }, 0);
+}, true);
+
+/* 3) 網址記住目前功能：#exam、#lesson…，可用瀏覽器「上一頁」、可加書籤或分享 */
+function modFromHash() { const h = decodeURIComponent(location.hash.slice(1)); return (MOD[h] || h === 'settings') ? h : null; }
+let hashReady = false;
+const _renderAll51 = renderAll;
+renderAll = function () {
+  _renderAll51();
+  const want = '#' + S.mod;
+  if (location.hash !== want) { try { history[hashReady ? 'pushState' : 'replaceState'](null, '', want); } catch (e) { /* file:// 某些瀏覽器不允許 */ } }
+  hashReady = true;
+};
+function onHashNav() { const h = modFromHash(); if (h && h !== S.mod) { S.mod = h; if (MOD[h]) S.lastMod = h; renderAll(); scrollTo({ top: 0 }); } }
+addEventListener('popstate', onHashNav);
+addEventListener('hashchange', onHashNav);
+{ const h = modFromHash(); if (h) { S.mod = h; if (MOD[h]) S.lastMod = h; } }
+
+/* v5：標題列「轉成 AI 技能」→ 展開下方技能區；點選單外部時收起「顯示與說明」 */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act="skillopen"]');
+  if (b) { const box = $('#skillbox'); box.open = true; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const menu = $('#uimenu');
+  if (menu && menu.open && !e.target.closest('#uimenu')) menu.open = false;
+  if (e.target.closest('#uimenu [data-act]')) menu.open = false;
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const menu = $('#uimenu'); if (menu && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } } });
+
+/* 量測標題列實際高度（會因視窗寬度折行），供左右固定欄定位，避免被標題列遮住 */
+(function () {
+  const top = document.querySelector('.top');
+  const setH = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+  setH();
+  if (window.ResizeObserver) new ResizeObserver(setH).observe(top); else addEventListener('resize', setH);
+})();
 
 renderAll();
 
