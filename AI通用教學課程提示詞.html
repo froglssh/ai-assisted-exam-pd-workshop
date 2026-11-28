@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
   <style>
     :root{
@@ -60,6 +60,19 @@
     .rise{animation:rise .35s ease-out both}
     @keyframes spin{to{transform:rotate(360deg)}}
     .dice:active svg{animation:spin .4s}
+    .btn-sm{padding:.6rem 1rem;font-size:.92rem}
+    .btn-ghost:disabled{opacity:.45;cursor:not-allowed;border-color:var(--line-2);color:var(--ink-2)}
+    .tab{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .8rem;border-radius:9px;font-weight:700;font-size:.9rem;color:var(--ink-2);white-space:nowrap;cursor:pointer;border:0;background:transparent;transition:all .15s}
+    .tab:hover{color:var(--ink)}
+    .no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
+    .step{display:flex;gap:.65rem;align-items:center;width:100%;text-align:left;padding:.6rem .65rem;border-radius:12px;cursor:pointer;border:1.5px solid transparent;background:transparent;transition:all .15s}
+    .step:hover{background:#fff}
+    .step.on{background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .step-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;flex-shrink:0;background:#ebe6db;color:var(--ink-2)}
+    .step-dot.done{background:#d9f3e6;color:#047857}.step-dot.warn{background:#fde2e2;color:#b91c1c}
+    .step.on .step-dot{background:var(--accent);color:#fff}
+    .pchip{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .55rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink-2);font-size:.78rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.d-pick{background:#2b5c8a}.d-random{background:#d97706}.d-custom{background:#059669}
     ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#cfc8b8;border-radius:8px}
   </style>
 </head>
@@ -143,7 +156,7 @@ const TEXTBOOK_DATA_BY_SUBJECT = {
           { title: "單元二：臺灣土地與本土關懷", sections: ["課文1：鹿港乘屋記 (洪繻)", "課文2：畫獵 (原住民文學)"] }
         ],
         "[必修] 必修國文 (第四~五冊)": [
-          { title: "單元一：經典文學遺產", sections: ["課文1：晚遊六橋待月記 (袁宏道)", "課文2：阿房宮賦 (杜牧)", "課文3：馮谖客孟嘗君 (戰國策)"] },
+          { title: "單元一：經典文學遺產", sections: ["課文1：晚遊六橋待月記 (袁宏道)", "課文2：阿房宮賦 (杜牧)", "課文3：馮諼客孟嘗君 (戰國策)"] },
           { title: "單元二：當代議題與散文美學", sections: ["課文1：當代名家散文導讀", "課文2：文化批評與語文應用"] }
         ],
         "[加深加廣] 選修國文 - 語文表達與傳播應用": [
@@ -237,19 +250,19 @@ const TEXTBOOK_DATA_BY_SUBJECT = {
         ],
         "[加深加廣] 選修物理Ⅲ (波動、光與聲音)": [
           { title: "第1章：波動性質", sections: ["1-1 波動的傳播與分類", "1-2 波的反射、折射與干涉疊加"] },
-          { title: "第2章：聲波與應用", sections: ["2-1 聲波的傳播、共鳴與駐波", "2-2 多普勒效應及其應用"] },
+          { title: "第2章：聲波與應用", sections: ["2-1 聲波的傳播、共鳴與駐波", "2-2 都卜勒效應及其應用"] },
           { title: "第3章：光的折射與幾何光學", sections: ["3-1 折射定律與全反射", "3-2 薄透鏡成像原理"] },
           { title: "第4章：光的波動性", sections: ["4-1 雙狹縫干涉與單狹縫繞射", "4-2 光柵與光學解析度"] }
         ],
         "[加深加廣] 選修物理Ⅳ (電磁現象一)": [
           { title: "第1章：靜電學", sections: ["1-1 庫侖定律與電場", "1-2 電位能與電位", "1-3 電容器與電容"] },
           { title: "第2章：直流電路", sections: ["2-1 電流強度與歐姆定律", "2-2 電阻器串並聯與克希荷夫定律"] },
-          { title: "第3章：電流的磁效應", sections: ["3-1 載流導線的磁場 (畢奧-沙伐定律)", "3-2 載流導線在磁場中所受的磁力", "3-3 帶電粒子在磁場中的運動"] }
+          { title: "第3章：電流的磁效應", sections: ["3-1 載流導線的磁場 (必歐-沙伐定律)", "3-2 載流導線在磁場中所受的磁力", "3-3 帶電粒子在磁場中的運動"] }
         ],
         "[加深加廣] 選修物理Ⅴ (電磁現象二與量子現象)": [
-          { title: "第1章：電磁感應與電磁波", sections: ["1-1 法拉第電磁感應定律與冷次定律", "1-2 變壓器與交流電", "1-3 麥克斯韋電磁理論與電磁波譜"] },
+          { title: "第1章：電磁感應與電磁波", sections: ["1-1 法拉第電磁感應定律與冷次定律", "1-2 變壓器與交流電", "1-3 馬克士威電磁理論與電磁波譜"] },
           { title: "第2章：近代物理起源與量子現象", sections: ["2-1 黑體輻射與普朗克量子假說", "2-2 光電效應與愛因斯坦光子論", "2-3 康普頓效應與光的波粒二象性"] },
-          { title: "第3章：原子結構與物質波", sections: ["3-1 玻爾氫原子模型與能階 躍遷", "3-2 德布羅意物質波與波粒二象性", "3-3 原子核結構、核衰變與核能"] }
+          { title: "第3章：原子結構與物質波", sections: ["3-1 波耳氫原子模型與能階躍遷", "3-2 德布羅意物質波與波粒二象性", "3-3 原子核結構、核衰變與核能"] }
         ]
       },
       chemistry: {
@@ -268,7 +281,7 @@ const TEXTBOOK_DATA_BY_SUBJECT = {
         "[加深加廣] 選修化學Ⅱ (化學反應與平衡)": [
           { title: "第1章：化學平衡", sections: ["1-1 可逆反應與動態平衡", "1-2 平衡常數 (Kc, Kp) 及其應用", "1-3 勒沙特列原理"] },
           { title: "第2章：水溶液中的酸鹼平衡", sections: ["2-1 酸鹼定義 (布忍斯特-勞里)", "2-2 水的離子積與 pH 值", "2-3 弱酸弱鹼解離平衡與緩衝溶液"] },
-          { title: "第3章：溶解平衡與沉澱反應", sections: ["3-1 溶度積常數 (Ksp)", "3-2 同離子效應與選擇性沈澱"] },
+          { title: "第3章：溶解平衡與沉澱反應", sections: ["3-1 溶度積常數 (Ksp)", "3-2 同離子效應與選擇性沉澱"] },
           { title: "第4章：溶液的依數性質", sections: ["4-1 蒸氣壓下降與拉烏爾定律", "4-2 沸點上升、凝固點下降與滲透壓"] }
         ],
         "[加深加廣] 選修化學Ⅲ (有機化學與生物分子)": [
@@ -296,14 +309,14 @@ const TEXTBOOK_DATA_BY_SUBJECT = {
           { title: "第5章：星空與太陽系", sections: ["5-1 天體觀測 (周年與周日運動)", "5-2 太陽系天體與恆星亮度星等"] }
         ],
         "[加深加廣] 選修地球科學Ⅰ (大氣與海洋變遷)": [
-          { title: "第1章：大氣動力與熱力學", sections: ["1-1 大氣壓能梯度力、科氏力與風向", "1-2 絕熱過程與大氣穩定度"] },
+          { title: "第1章：大氣動力與熱力學", sections: ["1-1 氣壓梯度力、科氏力與風向", "1-2 絕熱過程與大氣穩定度"] },
           { title: "第2章：全球氣候變遷與極端天氣", sections: ["2-1 聖嬰與反聖嬰現象", "2-2 米蘭科維奇循環與全球暖化模擬"] },
           { title: "第3章：海洋動力與大洋循環", sections: ["3-1 風吹流、地轉流與深海熱鹽循環", "3-2 溫鹽圖分析與海氣相互作用"] }
         ],
         "[加深加廣] 選修地球科學Ⅱ (地質與天象探究)": [
           { title: "第1章：深部地質與地震學", sections: ["1-1 地震波走時曲線與不連續面", "1-2 板塊邊界應力與斷層機制解"] },
           { title: "第2章：天體物理與赫羅圖", sections: ["2-1 恆星光譜、色指數與赫羅圖", "2-2 恆星演化歷程與黑洞/中子星"] },
-          { title: "第3章：宇宙學與系外行星", sections: ["3-1 哈勃定律與宇宙膨脹", "3-2 系外行星搜尋與宜居帶評估"] }
+          { title: "第3章：宇宙學與系外行星", sections: ["3-1 哈伯定律與宇宙膨脹", "3-2 系外行星搜尋與宜居帶評估"] }
         ]
       },
       history: {
@@ -351,7 +364,7 @@ const TEXTBOOK_DATA_BY_SUBJECT = {
           { title: "第3章：發展中區域與全球議題", sections: ["3-1 拉丁美洲與撒哈拉以南非洲", "3-2 資源爭奪、貧富差距與全球難民"] }
         ],
         "[加深加廣] 選修地理 - 空間資訊科技": [
-          { title: "第1章：遙感探測與航照圖分析", sections: ["1-1 遙測衛星光譜衛星影像解讀", "1-2 航照圖與無人機 (UAV) 空間測繪"] },
+          { title: "第1章：遙感探測與航照圖分析", sections: ["1-1 遙測衛星光譜與影像解讀", "1-2 航照圖與無人機 (UAV) 空間測繪"] },
           { title: "第2章：空間分析與網格地圖建模", sections: ["2-1 地理資訊系統 (GIS) 環域與路徑分析", "2-2 數位高程模型 (DEM) 與三維空間可視化"] }
         ],
         "[加深加廣] 選修地理 - 地理環境資源與災害": [
@@ -416,7 +429,7 @@ const TEXTBOOK_DATA_BY_SUBJECT = {
         ],
         "[加深加廣] 選修生活科技 - 工程設計專題": [
           { title: "第1章：數位製造與 3D 建模", sections: ["1-1 3D CAD 繪圖與 3D 列印技術", "1-2 雷射切割 2D/3D 機構展開與組裝"] },
-          { title: "第2章：機電整合與 IoT 物聯網", sections: ["2-1 馬達馬力控制與驅動模組", "2-2 物聯網無線傳輸與自動化專題"] }
+          { title: "第2章：機電整合與 IoT 物聯網", sections: ["2-1 馬達控制與驅動模組", "2-2 物聯網無線傳輸與自動化專題"] }
         ]
       },
       arts_pe: {
@@ -628,18 +641,36 @@ const INITIAL = {
   indicators: [], notes: ''
 };
 const STORE_KEY = 'ai-teaching-prompt-studio-v4';
+const TIPS_KEY = 'ai-teaching-prompt-studio-tips';
+const useMedia = (q) => {
+  const [m, setM] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => { const mq = window.matchMedia(q); const f = () => setM(mq.matches); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f); }, [q]);
+  return m;
+};
 const loadState = () => {
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const s = JSON.parse(raw); return { ...INITIAL, ...s, smart: { ...defaultSmart(), ...(s.smart || {}) }, mat: { ...INITIAL.mat, ...(s.mat || {}) } }; } } catch (e) {}
   return INITIAL;
 };
+
+/* ================= 冊次／章節判定 =================
+   只有在「選了自行輸入」或「該冊沒有內建章節」時才採用自訂文字，
+   避免選單顯示「請選擇」時卻沿用舊的自訂內容。 */
+function resolveScope(st) {
+  const books = TEXTBOOK_DATA_BY_SUBJECT[st.subject] || {};
+  const book = st.book === 'custom' ? st.customBook : st.book;
+  const hasChapters = !!(st.book && books[st.book]);
+  const chapter = hasChapters
+    ? (st.chapter === 'custom' ? st.customChapter : st.chapter)
+    : (st.book ? st.customChapter : '');
+  return { book: (book || '').trim().replace(/^\[[^\]]+\]\s*/, ''), chapter: (chapter || '').trim() };
+}
 
 /* ================= 提示詞組裝 ================= */
 function buildPrompt(st) {
   const subj = SUBJECT_CATEGORIES.find(s => s.id === st.subject) || SUBJECT_CATEGORIES[0];
   const subjectName = st.subject === 'custom' ? (st.customSubject || '指定學科') : subj.name;
   const role = st.teacherRole || subj.defaultTeacher;
-  const book = st.book === 'custom' || !st.book ? st.customBook : st.book;
-  const chapter = st.chapter === 'custom' || !st.chapter ? st.customChapter : st.chapter;
+  const { book, chapter } = resolveScope(st);
   const R = (k) => resolveSmart(st.smart, k).text;
   const lines = [];
   const P = (s = '') => lines.push(s);
@@ -791,10 +822,10 @@ function OptionSelect({ options, value, onChange }) {
 
 function ModeSwitch({ mode, onMode }) {
   return (
-    <div className="seg" role="tablist">
-      <button type="button" className={mode === 'pick' ? 'on' : ''} onClick={() => onMode('pick')}>指定</button>
-      <button type="button" className={`dice ${mode === 'random' ? 'on rnd' : ''}`} onClick={() => onMode('random')}>🎲 隨機</button>
-      <button type="button" className={mode === 'custom' ? 'on cus' : ''} onClick={() => onMode('custom')}>✏️ 自訂</button>
+    <div className="seg" role="radiogroup" aria-label="設定方式">
+      <button type="button" role="radio" aria-checked={mode === 'pick'} className={mode === 'pick' ? 'on' : ''} onClick={() => onMode('pick')}>指定</button>
+      <button type="button" role="radio" aria-checked={mode === 'random'} className={`dice ${mode === 'random' ? 'on rnd' : ''}`} onClick={() => onMode('random')}>🎲 隨機</button>
+      <button type="button" role="radio" aria-checked={mode === 'custom'} className={mode === 'custom' ? 'on cus' : ''} onClick={() => onMode('custom')}>✏️ 自訂</button>
     </div>
   );
 }
@@ -883,10 +914,13 @@ function GroupTools({ group, smart, setSmartAll }) {
 /* ================= 主程式 ================= */
 function App() {
   const [st, setSt] = useState(loadState);
-  const [result, setResult] = useState('');
+  const [draft, setDraft] = useState(null); // 手動修改中的提示詞；null＝跟隨設定即時更新
   const [copied, setCopied] = useState(false);
   const [showIndicators, setShowIndicators] = useState(false);
-  const resultRef = useRef(null);
+  const [step, setStep] = useState(0);
+  const [showTips, setShowTips] = useState(() => { try { return localStorage.getItem(TIPS_KEY) !== 'off'; } catch (e) { return true; } });
+  const isLg = useMedia('(min-width: 1024px)');
+  const contentRef = useRef(null);
 
   useEffect(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {} }, [st]);
 
@@ -900,25 +934,30 @@ function App() {
   const books = TEXTBOOK_DATA_BY_SUBJECT[st.subject] || {};
   const bookKeys = Object.keys(books);
   const chapters = st.book && books[st.book] ? books[st.book] : null;
-  const bookText = st.book === 'custom' || !st.book ? st.customBook : st.book;
-  const chapterText = st.chapter === 'custom' || !st.chapter ? st.customChapter : st.chapter;
-  const valid = !!(bookText && bookText.trim()) && !!(chapterText && chapterText.trim()) && (st.module !== 'QUESTION' || st.qTypes.length > 0);
+  const { book: bookText, chapter: chapterText } = resolveScope(st);
+  const valid = !!bookText && !!chapterText && (st.module !== 'QUESTION' || st.qTypes.length > 0);
 
-  const generate = () => {
-    setResult(buildPrompt(st)); setCopied(false);
-    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-  };
+  const livePrompt = valid ? buildPrompt(st) : '';
+  const promptText = draft ?? livePrompt;
+
   const copy = async () => {
-    try { await navigator.clipboard.writeText(result); }
-    catch (e) { const t = document.createElement('textarea'); t.value = result; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    if (!promptText) { if (missing[0]) goStep(missing[0][1], missing[0][2]); return; }
+    try { await navigator.clipboard.writeText(promptText); }
+    catch (e) { const t = document.createElement('textarea'); t.value = promptText; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     setCopied(true); setTimeout(() => setCopied(false), 1800);
   };
   const download = () => {
-    const blob = new Blob([result], { type: 'text/plain;charset=utf-8' });
+    const blob = new Blob([promptText], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = `提示詞_${mod.label}_${(chapterText || '單元').slice(0, 20)}.txt`; a.click(); URL.revokeObjectURL(a.href);
   };
-  const resetAll = () => { if (confirm('確定要把所有設定恢復成預設值嗎？')) { setSt({ ...INITIAL, smart: defaultSmart() }); setResult(''); } };
+  const resetAll = () => { if (confirm('確定要把所有設定恢復成預設值嗎？')) { setSt({ ...INITIAL, smart: defaultSmart() }); setDraft(null); setStep(0); } };
+  const switchModule = (id) => {
+    if (id === st.module) return;
+    if (draft !== null && !confirm('切換功能會捨棄目前手動修改的提示詞，確定嗎？')) return;
+    setDraft(null); up({ module: id });
+  };
+  const hideTips = () => { setShowTips(false); try { localStorage.setItem(TIPS_KEY, 'off'); } catch (e) {} };
 
   const toggleQ = (t) => {
     if (st.qTypes.includes(t)) up({ qTypes: st.qTypes.filter(x => x !== t) });
@@ -934,7 +973,13 @@ function App() {
       <div className="grid sm:grid-cols-2 gap-4 mb-4">
         <div>
           <label className="lbl">學科／領域</label>
-          <select className="sel" value={st.subject} onChange={e => { const s = SUBJECT_CATEGORIES.find(x => x.id === e.target.value); up({ subject: e.target.value, book: '', chapter: '', teacherRole: s.defaultTeacher }); }}>
+          <select className="sel" value={st.subject} onChange={e => {
+              const s = SUBJECT_CATEGORIES.find(x => x.id === e.target.value);
+              const role = st.teacherRole.trim();
+              const isDefault = !role || SUBJECT_CATEGORIES.some(x => x.defaultTeacher === role);
+              const replaceRole = isDefault || confirm(`「AI 扮演的角色」已改寫為「${role}」。\n要改成新學科的預設角色「${s.defaultTeacher}」嗎？\n（按「取消」會保留你寫的角色）`);
+              up({ subject: e.target.value, book: '', chapter: '', ...(replaceRole ? { teacherRole: s.defaultTeacher } : {}) });
+            }}>
             {SUBJECT_CATEGORIES.map(s => <option key={s.id} value={s.id}>{s.icon}　{s.name}</option>)}
           </select>
           {st.subject === 'custom' && <input className="inp mt-2" placeholder="例：哲學與生活、海洋教育" value={st.customSubject} onChange={e => up({ customSubject: e.target.value })} />}
@@ -947,7 +992,7 @@ function App() {
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label className="lbl">冊次／課程 <span className="text-red-500">*</span></label>
-          <select className="sel" value={st.book} onChange={e => up({ book: e.target.value, chapter: '' })}>
+          <select id="f-book" className="sel" value={st.book} onChange={e => up({ book: e.target.value, chapter: '' })}>
             <option value="">— 請選擇 —</option>
             {bookKeys.some(k => k.startsWith('[必修')) && <optgroup label="📘 部定必修">{bookKeys.filter(k => k.startsWith('[必修')).map(k => <option key={k} value={k}>{k.replace(/^\[[^\]]+\]\s*/, '')}</option>)}</optgroup>}
             {bookKeys.some(k => k.startsWith('[加深加廣]')) && <optgroup label="📙 加深加廣選修">{bookKeys.filter(k => k.startsWith('[加深加廣]')).map(k => <option key={k} value={k}>{k.replace(/^\[[^\]]+\]\s*/, '')}</option>)}</optgroup>}
@@ -958,7 +1003,7 @@ function App() {
         <div>
           <label className="lbl">章節／單元 <span className="text-red-500">*</span></label>
           {chapters ? (
-            <select className="sel" value={st.chapter} onChange={e => up({ chapter: e.target.value })}>
+            <select id="f-chapter" className="sel" value={st.chapter} onChange={e => up({ chapter: e.target.value })}>
               <option value="">— 請選擇 —</option>
               {chapters.map(c => (
                 <optgroup key={c.title} label={c.title}>
@@ -969,7 +1014,7 @@ function App() {
               <option value="custom">✏️ 自行輸入主題</option>
             </select>
           ) : (
-            <input className="inp" placeholder={st.book ? '例：光合作用與能量、古典詩歌選讀' : '請先選擇左側冊次'} value={st.customChapter} onChange={e => up({ customChapter: e.target.value })} disabled={!st.book} />
+            <input id="f-chapter" className="inp" placeholder={st.book ?'例：光合作用與能量、古典詩歌選讀' : '請先選擇冊次'} value={st.customChapter} onChange={e => up({ customChapter: e.target.value })} disabled={!st.book} />
           )}
           {st.chapter === 'custom' && <input className="inp mt-2" placeholder="請輸入具體單元主題" value={st.customChapter} onChange={e => up({ customChapter: e.target.value })} />}
         </div>
@@ -1129,7 +1174,7 @@ function App() {
     </Section>
   );
 
-  /* ---------- 右側摘要 ---------- */
+  /* ---------- 設定摘要（預覽區上方的小標籤） ---------- */
   const summaryRows = () => {
     const rows = [];
     if (st.module === 'LESSON') { rows.push(['時長', st.duration]); rows.push(['教學法', st.method === '__custom' ? st.customMethod : st.method]); rows.push(['主軸', st.theme === '__custom' ? st.customTheme : st.theme]); }
@@ -1138,97 +1183,158 @@ function App() {
     return rows;
   };
   const smartKeys = st.module === 'SLIDES' ? ['slideStyle', 'slideColor', 'slideStructure', 'slideDensity', 'slideImage', 'slideTarget', 'slideCount'] : st.module === 'INFO' ? Object.keys(SMART_FIELDS).filter(k => SMART_FIELDS[k].group === 'info') : [];
+  const subjectLabel = st.subject === 'custom' ? (st.customSubject || '自訂學科') : subj.name;
+  const chips = [
+    { text: `${subj.icon} ${subjectLabel}`, title: `AI 角色：${st.teacherRole}` },
+    ...((st.grade || st.level) ? [{ text: [st.grade, st.level].filter(Boolean).join('｜'), title: '對象' }] : []),
+    ...summaryRows().filter(r => r[1]).map(([l, v]) => ({ text: v, title: l })),
+    ...smartKeys.map(k => { const r = resolveSmart(st.smart, k); const label = k === 'slideCount' ? '頁數' : SMART_FIELDS[k].label; return { text: r.short || r.text, title: `${label}（${MODE_LABEL[r.mode]}）`, mode: r.mode }; }),
+    ...(st.indicators.length ? [{ text: `素養 ${st.indicators.length} 項`, title: st.indicators.join('、') }] : [])
+  ].map((c, i) => <span key={i} className="pchip" title={c.title}>{c.mode && <i className={`dot d-${c.mode}`} />}{c.text}</span>);
 
-  const Summary = (
-    <div className="card p-5">
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="serif font-black text-base">目前設定</h3>
-        {valid ? <span className="badge b-custom">✓ 可生成</span> : <span className="badge" style={{ background: '#fde2e2', color: '#b91c1c' }}>待補必填</span>}
-      </div>
-      <div className="text-sm space-y-2.5">
-        <div><div className="hint">學科</div><div className="font-bold">{subj.icon} {st.subject === 'custom' ? (st.customSubject || '自訂學科') : subj.name}<span className="font-normal hint ml-1">· {st.teacherRole}</span></div></div>
-        <div><div className="hint">範圍</div><div className={bookText ? 'font-medium' : 'text-red-600'}>{bookText ? bookText.replace(/^\[[^\]]+\]\s*/, '') : '尚未選擇冊次'}</div><div className={chapterText ? 'font-medium' : 'text-red-600'}>{chapterText || '尚未選擇章節'}</div></div>
-        {(st.grade || st.level) && <div><div className="hint">對象</div><div>{[st.grade, st.level].filter(Boolean).join('｜')}</div></div>}
-        {summaryRows().filter(r => r[1]).map(([l, v]) => <div key={l}><div className="hint">{l}</div><div>{v}</div></div>)}
-        {smartKeys.length > 0 && (
-          <div className="pt-2 border-t space-y-1.5" style={{ borderColor: 'var(--line)' }}>
-            {smartKeys.map(k => { const r = resolveSmart(st.smart, k); const label = k === 'slideCount' ? '頁數' : SMART_FIELDS[k].label; return (
-              <div key={k} className="flex items-start gap-2"><span className={`badge b-${r.mode} mt-0.5`}>{MODE_LABEL[r.mode]}</span><span className="hint w-16 shrink-0 mt-0.5">{label}</span><span className="text-[0.85rem] leading-snug">{r.short || r.text}</span></div>); })}
-          </div>
-        )}
-      </div>
-      <button className="btn btn-primary w-full mt-5" disabled={!valid} onClick={generate}><IWand />生成{mod.label}提示詞</button>
-      {!valid && <p className="hint text-center mt-2">請完成「冊次」與「章節」{st.module === 'QUESTION' ? '並選擇題型' : ''}</p>}
+  /* ---------- 步驟 ---------- */
+  const scopeOk = !!bookText && !!chapterText;
+  const coreOk = st.module !== 'QUESTION' || st.qTypes.length > 0;
+  const steps = [
+    { label: '範圍', desc: '學科・冊次・章節', status: scopeOk ? 'done' : 'warn' },
+    { label: `${mod.label}設定`, desc: mod.desc, status: coreOk ? 'done' : 'warn' },
+    { label: '補充', desc: '選填・素養對應', status: (st.notes.trim() || st.indicators.length) ? 'done' : 'opt' },
+    ...(isLg ? [] : [{ label: '結果', desc: '預覽與複製', status: valid ? 'done' : 'warn' }])
+  ];
+  const cur = Math.min(step, steps.length - 1);
+  const missing = [];
+  if (!bookText) missing.push(['選擇「冊次／課程」', 0, 'f-book']);
+  else if (!chapterText) missing.push(['選擇「章節／單元」', 0, 'f-chapter']);
+  if (!coreOk) missing.push(['至少選一種題型', 1]);
+
+  const goStep = (i, focusId) => {
+    setStep(i);
+    setTimeout(() => {
+      const el = contentRef.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (focusId) document.getElementById(focusId)?.focus();
+    }, 40);
+  };
+  const dotText = (s, i) => s === 'done' ? '✓' : s === 'warn' ? '!' : i + 1;
+
+  const tipsEl = showTips && (
+    <div className="flex items-start gap-3 p-4 mb-4 rounded-2xl text-sm" style={{ background: 'var(--accent-soft)', color: 'var(--ink-2)' }}>
+      <span className="text-lg leading-none">💡</span>
+      <div className="flex-1">上方分頁切換五種功能，「範圍」設定各功能共用。完成必填後，{isLg ? '右側' : '「結果」步驟'}會即時顯示提示詞，可直接修改再複製。設定會自動存在這台電腦的瀏覽器。</div>
+      <button type="button" className="hint px-1" onClick={hideTips} aria-label="關閉提醒">✕</button>
     </div>
   );
 
   const LINKS = [['NotebookLM', 'https://notebooklm.google.com/'], ['Gemini', 'https://gemini.google.com/'], ['Claude', 'https://claude.ai/new'], ['ChatGPT', 'https://chatgpt.com/']];
 
+  /* ---------- 即時預覽 ---------- */
+  const renderPreview = (onLg) => (
+    <div className="card overflow-hidden flex flex-col" style={onLg && promptText ? { height: 'calc(100vh - 7rem)', minHeight: '480px' } : {}}>
+      <div className="flex items-center gap-2 px-4 py-3 shrink-0" style={{ background: 'var(--accent)', color: '#fff' }}>
+        <div className="font-black serif mr-auto truncate">✨ {mod.label}提示詞{promptText && <span className="font-normal text-xs opacity-80 ml-2">{promptText.length} 字</span>}</div>
+        {promptText && <span className="badge" style={{ background: 'rgba(255,255,255,.2)', color: '#fff' }}>{draft !== null ? '✎ 已手動修改' : '● 即時更新'}</span>}
+      </div>
+      {!promptText ? (
+        <div className="p-5">
+          <p className="font-bold mb-1">還差一點就能產生提示詞</p>
+          <p className="hint mb-3">完成以下項目後，這裡會即時顯示提示詞：</p>
+          <ul className="space-y-2">
+            {missing.map(([t, s, f]) => (
+              <li key={t}><button type="button" className="chip w-full justify-between" onClick={() => goStep(s, f)}>
+                <span className="flex items-center gap-1.5 text-red-700"><IAlert size={14} />{t}</span><span>前往 →</span>
+              </button></li>
+            ))}
+          </ul>
+        </div>
+      ) : (<>
+        {draft !== null && (
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2 text-[0.82rem] shrink-0" style={{ background: '#fff7e6', borderBottom: '1px solid #f3d9a4', color: '#92400e' }}>
+            <span className="mr-auto">已手動修改，設定變更不會再更新這裡。</span>
+            <button type="button" className="font-bold underline" onClick={() => { if (confirm('要捨棄手動修改，改回依設定自動產生嗎？')) setDraft(null); }}>改回自動產生</button>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-1.5 px-4 py-2.5 border-b max-h-24 overflow-auto shrink-0" style={{ borderColor: 'var(--line)' }}>{chips}</div>
+        <textarea aria-label="提示詞內容（可直接修改）" className="prompt-out w-full p-4 outline-none border-0 resize-none flex-1" style={{ minHeight: onLg ? '200px' : '360px', background: '#fffdf8' }} value={promptText} onChange={e => setDraft(e.target.value)} />
+        <div className="px-4 py-3 border-t space-y-2.5 shrink-0" style={{ borderColor: 'var(--line)' }}>
+          <div className="flex gap-2">
+            <button type="button" className="btn btn-primary btn-sm flex-1" onClick={copy}>{copied ? <><ICheck size={16} />已複製</> : <><ICopy size={16} />複製提示詞</>}</button>
+            <button type="button" className="btn btn-ghost" onClick={download} title="下載成 .txt 檔"><IDown size={15} />.txt</button>
+          </div>
+          <div className="hint">貼到 AI 工具時，記得附上課本或講義 PDF：</div>
+          <div className="flex flex-wrap gap-1.5">{LINKS.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer" className="chip" style={{ padding: '.3rem .65rem', fontSize: '.8rem' }}>{n}<IExt size={12} /></a>)}</div>
+        </div>
+      </>)}
+    </div>
+  );
+
+  const coreEl = { LESSON: LessonCore, QUESTION: QuestionCore, MATERIALS: MaterialsCore, SLIDES: SlidesCore, INFO: InfoCore }[st.module];
+  const stepEls = [<>{tipsEl}{Basic}</>, coreEl, Extra, renderPreview(false)];
+
+  const tabs = MODULES.map(m => {
+    const on = st.module === m.id;
+    return (
+      <button key={m.id} type="button" role="tab" aria-selected={on} title={m.desc} onClick={() => switchModule(m.id)}
+        className="tab" style={on ? { background: '#fff', color: m.color, boxShadow: '0 1px 3px rgba(0,0,0,.12)' } : {}}>
+        <span aria-hidden="true">{m.icon}</span>{m.label}
+      </button>
+    );
+  });
+
   return (
-    <div style={accentStyle} className="min-h-screen pb-16">
-      <header className="sticky top-0 z-30 backdrop-blur" style={{ background: 'rgba(246,243,236,.88)', borderBottom: '1px solid var(--line)' }}>
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white serif font-black text-lg" style={{ background: 'var(--accent)' }}>教</div>
+    <div style={accentStyle} className="min-h-screen pb-28 lg:pb-16">
+      <header className="sticky top-0 z-30 backdrop-blur" style={{ background: 'rgba(246,243,236,.9)', borderBottom: '1px solid var(--line)' }}>
+        <div className="max-w-[1400px] mx-auto px-4 h-16 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white serif font-black text-lg shrink-0" style={{ background: 'var(--accent)' }}>教</div>
           <div className="min-w-0">
             <h1 className="serif font-black text-base sm:text-lg leading-tight truncate">全領域 AI 教學提示詞工作台</h1>
-            <div className="hint hidden sm:block">108 課綱必修＋加深加廣選修內建 · 一鍵生成結構化 Prompt</div>
+            <div className="hint hidden xl:block">108 課綱必修＋加深加廣選修內建 · Ver 4.1</div>
           </div>
-          <span className="ml-auto badge b-pick hidden md:inline">Ver 4.0</span>
-          <button className="btn btn-ghost" onClick={resetAll}><IReset size={15} /><span className="hidden sm:inline">重設</span></button>
+          <nav className="hidden md:flex items-center gap-1 ml-auto p-1 rounded-xl" style={{ background: '#ebe6db' }} role="tablist" aria-label="功能">{tabs}</nav>
+          <button type="button" className="btn btn-ghost ml-auto md:ml-2 shrink-0" onClick={resetAll} title="全部恢復預設值"><IReset size={15} /><span className="hidden sm:inline">重設</span></button>
         </div>
+        <nav className="md:hidden flex gap-1 overflow-x-auto no-sb px-4 pb-2" role="tablist" aria-label="功能">{tabs}</nav>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 pt-6">
-        <nav className="grid grid-cols-5 gap-2 sm:gap-3 mb-6">
-          {MODULES.map(m => (
-            <button key={m.id} type="button" onClick={() => up({ module: m.id })} className={`mod ${st.module === m.id ? 'on' : ''}`} style={st.module === m.id ? { '--accent': m.color, '--accent-soft': m.soft, background: m.soft } : {}}>
-              <div className="text-xl sm:text-2xl leading-none mb-1">{m.icon}</div>
-              <div className="font-bold text-sm sm:text-base" style={{ color: st.module === m.id ? m.color : 'var(--ink)' }}>{m.label}</div>
-              <div className="hint hidden sm:block">{m.desc}</div>
-            </button>
-          ))}
-        </nav>
+      <main className="max-w-[1400px] mx-auto px-4 pt-6">
+        <div className="grid lg:grid-cols-[190px_minmax(0,1fr)_minmax(340px,420px)] gap-6 items-start">
+          <nav className="hidden lg:block sticky top-[5.5rem] space-y-1" aria-label="步驟">
+            {steps.map((s, i) => (
+              <button key={i} type="button" className={`step ${cur === i ? 'on' : ''}`} onClick={() => goStep(i)} aria-current={cur === i ? 'step' : undefined}>
+                <span className={`step-dot ${s.status}`}>{dotText(s.status, i)}</span>
+                <span className="min-w-0"><span className="block font-bold text-sm leading-tight">{s.label}</span><span className="hint block truncate">{s.desc}</span></span>
+              </button>
+            ))}
+          </nav>
 
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
-          <div className="space-y-5">
-            {Basic}
-            {st.module === 'LESSON' && LessonCore}
-            {st.module === 'QUESTION' && QuestionCore}
-            {st.module === 'MATERIALS' && MaterialsCore}
-            {st.module === 'SLIDES' && SlidesCore}
-            {st.module === 'INFO' && InfoCore}
-            {Extra}
-
-            {result && (
-              <section ref={resultRef} className="card overflow-hidden rise" style={{ scrollMarginTop: '80px' }}>
-                <div className="flex flex-wrap items-center gap-2 px-5 py-3.5" style={{ background: 'var(--accent)', color: '#fff' }}>
-                  <div className="font-black serif mr-auto">✨ {mod.label}提示詞已生成<span className="font-normal text-sm opacity-80 ml-2">{result.length} 字</span></div>
-                  <button className="btn" style={{ background: '#fff', color: 'var(--accent)', padding: '.42rem .8rem', fontSize: '.85rem' }} onClick={copy}>{copied ? <><ICheck size={15} />已複製</> : <><ICopy size={15} />複製</>}</button>
-                  <button className="btn" style={{ background: 'rgba(255,255,255,.18)', color: '#fff', padding: '.42rem .8rem', fontSize: '.85rem' }} onClick={download}><IDown size={15} />下載 .txt</button>
-                  <button className="btn" style={{ background: 'rgba(255,255,255,.18)', color: '#fff', padding: '.42rem .8rem', fontSize: '.85rem' }} onClick={generate}><IDice size={15} />重新生成</button>
-                </div>
-                <textarea className="prompt-out w-full p-5 outline-none border-0 resize-y" style={{ minHeight: '360px', background: '#fffdf8' }} value={result} onChange={e => setResult(e.target.value)} />
-                <div className="flex flex-wrap items-center gap-2 px-5 py-3 border-t" style={{ borderColor: 'var(--line)' }}>
-                  <span className="hint mr-auto">可直接在上方修改文字；複製後貼到 AI 工具，並附上課本或講義 PDF</span>
-                  {LINKS.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer" className="chip">{n}<IExt size={13} /></a>)}
-                </div>
-              </section>
-            )}
+          <div ref={contentRef} className="min-w-0" style={{ scrollMarginTop: isLg ? '5.5rem' : '7.5rem' }}>
+            <div className="lg:hidden grid gap-1.5 mb-4" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0,1fr))` }}>
+              {steps.map((s, i) => (
+                <button key={i} type="button" className={`step justify-center ${cur === i ? 'on' : ''}`} style={{ padding: '.45rem .3rem', gap: '.35rem' }} onClick={() => goStep(i)} aria-current={cur === i ? 'step' : undefined}>
+                  <span className={`step-dot ${s.status}`} style={{ width: 22, height: 22 }}>{dotText(s.status, i)}</span>
+                  <span className="font-bold text-[0.8rem] truncate">{i === 1 ? '設定' : s.label}</span>
+                </button>
+              ))}
+            </div>
+            <div key={`${st.module}-${cur}`}>{stepEls[cur]}</div>
+            <div className="hidden lg:flex items-center justify-between gap-3 mt-5">
+              <button type="button" className="btn btn-ghost" disabled={cur === 0} onClick={() => goStep(cur - 1)}>← 上一步</button>
+              {cur < steps.length - 1
+                ? <button type="button" className="btn btn-primary btn-sm" onClick={() => goStep(cur + 1)}>下一步：{steps[cur + 1].label} →</button>
+                : <button type="button" className="btn btn-primary btn-sm" onClick={copy}>{copied ? <><ICheck size={16} />已複製</> : <><ICopy size={16} />完成，複製提示詞</>}</button>}
+            </div>
           </div>
 
-          <aside className="lg:sticky lg:top-24 space-y-4">
-            {Summary}
-            <div className="card p-5 text-sm">
-              <h4 className="serif font-black mb-2">使用小提醒</h4>
-              <ol className="list-decimal pl-5 space-y-1.5" style={{ color: 'var(--ink-2)' }}>
-                <li>上方切換五種模組，學科與單元設定會共用。</li>
-                <li>簡報、資訊圖表的每一項都能選<b>指定</b>、<b>🎲 隨機</b>或<b>✏️ 自訂</b>；想找靈感時按「整組隨機」。</li>
-                <li>設定會自動記在這台電腦的瀏覽器，下次打開仍在。</li>
-              </ol>
-            </div>
-          </aside>
+          {isLg && <aside className="sticky top-[5.5rem]">{renderPreview(true)}</aside>}
         </div>
       </main>
+
+      {!isLg && (
+        <div className="fixed bottom-0 inset-x-0 z-30 px-4 pt-2.5 flex items-center gap-2" style={{ background: 'rgba(246,243,236,.95)', backdropFilter: 'blur(8px)', borderTop: '1px solid var(--line)', paddingBottom: 'max(.625rem, env(safe-area-inset-bottom))' }}>
+          <button type="button" className="btn btn-ghost" disabled={cur === 0} onClick={() => goStep(cur - 1)}>← 上一步</button>
+          <button type="button" className="btn btn-primary btn-sm flex-1" onClick={copy}>{copied ? <><ICheck size={16} />已複製</> : <><ICopy size={16} />複製</>}</button>
+          <button type="button" className="btn btn-ghost" disabled={cur === steps.length - 1} onClick={() => goStep(cur + 1)}>下一步 →</button>
+        </div>
+      )}
     </div>
   );
 }
